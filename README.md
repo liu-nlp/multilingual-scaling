@@ -1,6 +1,7 @@
 # Multilingual Scaling
 
-This repository contains and links to resources used in our paper "Grow Up and Merge: Scaling Strategies for Efficient Language Adaptation" ([citation](#citation)), such as model checkpoints, data, and configuration files for reproducing our work.
+This repository contains and links to resources used in our paper "Outgrowing the Curse of Multilinguality:
+Scaling Strategies for Efficient Language Adaptation" ([citation](#citation)), such as model checkpoints, data, and configuration files for reproducing our work.
 
 <h4 align="center">
     <p>
@@ -24,13 +25,13 @@ We used fineweb-edu-dedup and python-edu from the [SmolLM-Corpus](https://huggin
 
 The UUIDs for the two English splits are available [here](https://huggingface.co/datasets/liu-nlp/fineweb-data-80-20-split-indices).
 
-We used [FineWeb2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2) for target-language data and shuffled the data for Estonian, Faroese, Icelandic and Persian using [shuffle()](https://huggingface.co/docs/datasets/v4.4.1/en/package_reference/main_classes#datasets.Dataset.shuffle) from the datasets library.
+We used [FineWeb2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2) for target-language data and shuffled the target-language data using [shuffle()](https://huggingface.co/docs/datasets/v4.4.1/en/package_reference/main_classes#datasets.Dataset.shuffle) from the datasets library.
 
-As replay data for Swedish (the target language with the largest amount of available data), we randomly sampled 1% of the 80% English split and 5% of the Code data. Replay data for the other target languages was sampled from the replay data used for Swedish (English and Code sampled separately), scaled down linearly depending on the amount of training documents for each target language. For Persian we thus sampled 99%, for Estonian 17%, for Icelandic 5% and for Faroese 1% of the replay data used for Swedish. All sampling was done using [train_test_split()](https://huggingface.co/docs/datasets/v4.4.1/en/package_reference/main_classes#datasets.Dataset.train_test_split) from the datasets library.
+As replay data for Swedish (the target language with the largest amount of available data), we randomly sampled 1% of the 80% English split and 5% of the Code data. Replay data for the other target languages was sampled from the replay data used for Swedish (English and Code sampled separately), scaled down linearly depending on the amount of training documents for each target language. All sampling was done using [train_test_split()](https://huggingface.co/docs/datasets/v4.4.1/en/package_reference/main_classes#datasets.Dataset.train_test_split) from the datasets library.
 
 We used the [preprocessing script from Nanotron](https://github.com/liu-nlp/nanotron/blob/main/tools/preprocess_data.py) to convert the pre-training data to Nanoset format for training.
 
-We computed the amount of training data for each language using our implementation of [UniMax sampling](https://arxiv.org/abs/2304.09151) which can be found [here](https://github.com/kgnlp/unimax). Based on that, we set the UniMax character budget to 617.5 billion and the maximum number of epochs to 6. We continue pretraining our models for 1 epoch on Swedish and Persian, 6 epochs on Faroese and Icelandic, and approximately 4.45 epochs on Estonian. The same amount of data is also used for pre-training the multilingual models.
+We computed the amount of training data for each language using our implementation of [UniMax sampling](https://arxiv.org/abs/2304.09151) which can be found [here](https://github.com/kgnlp/unimax). Based on that, we set the UniMax character budget to 850.225 billion and the maximum number of epochs to 6. We continue pretraining our models for 1 epoch on Swedish and Persian, approximately 1.8 epochs on Finnish, 4.5 epochs on Estonian, and 6 epochs on all other languages. Following the UniMax algorithm exactly with our character budget would have led to slightly more than 1 epoch for Swedish and Persian; to simplify comparisons, we fix the number of epochs for both languages to exactly 1 and re-distribute the remaining character budget equally to Estonian and Finnish instead.
 
 ## Merging
 
@@ -43,13 +44,16 @@ The BLiMP evaluation dataset is available at  [liu-nlp/blimp-single-error](https
 # Citation
 
 ```bibtex
-  @misc{glocker2025growmergescalingstrategies,
-        title={Grow Up and Merge: Scaling Strategies for Efficient Language Adaptation}, 
-        author={Kevin Glocker and Kätriin Kukk and Romina Oji and Marcel Bollmann and Marco Kuhlmann and Jenny Kunz},
-        year={2025},
-        eprint={2512.10772},
-        archivePrefix={arXiv},
-        primaryClass={cs.CL},
-        url={https://arxiv.org/abs/2512.10772}, 
-  }
+  @inproceedings{glocker2026_outgrowing,
+                 title={Outgrowing the Curse of Multilinguality: Scaling Strategies for Efficient Language Adaptation},
+                 author={Glocker, Kevin and 
+                         Kukk, K{\"a}triin and 
+                         Oji, Romina and 
+                         Bollmann, Marcel and 
+                         Kuhlmann, Marco and 
+                         Kunz, Jenny},
+                 booktitle={The 5th Asia-Pacific Chapter of the Association for Computational Linguistics {\&} the 15th International Joint                                   Conference on Natural  Language Processing},
+                 year={2026},
+                 url={https://openreview.net/forum?id=v3EBUCTPc9}
+ }
 ```
