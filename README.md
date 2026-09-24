@@ -33,13 +33,9 @@ We used the [preprocessing script from Nanotron](https://github.com/liu-nlp/nano
 
 We computed the amount of training data for each language using our implementation of [UniMax sampling](https://arxiv.org/abs/2304.09151) which can be found [here](https://github.com/kgnlp/unimax). Based on that, we set the UniMax character budget to 850.225 billion and the maximum number of epochs to 6. We continue pretraining our models for 1 epoch on Swedish and Persian, approximately 1.8 epochs on Finnish, 4.5 epochs on Estonian, and 6 epochs on all other languages. Following the UniMax algorithm exactly with our character budget would have led to slightly more than 1 epoch for Swedish and Persian; to simplify comparisons, we fix the number of epochs for both languages to exactly 1 and re-distribute the remaining character budget equally to Estonian and Finnish instead.
 
-## Merging
-
-Our merging experiments were performed using [mergekit](https://github.com/arcee-ai/mergekit). All merges can be reproduced using the merge configuration files in the [`mergekit_configs`](/mergekit_configs) directory.
-
 ## Evaluation Datasets
 
-The BLiMP evaluation dataset is available at  [liu-nlp/blimp-single-error](https://huggingface.co/datasets/liu-nlp/blimp-single-error), and the minimal-pair–style mParaRel dataset is available at [liu-nlp/minimal_pair_mpararel](https://huggingface.co/datasets/liu-nlp/minimal_pair_mpararel).
+The custom BLiMP evaluation dataset is available at  [liu-nlp/blimp-single-error](https://huggingface.co/datasets/liu-nlp/blimp-single-error). 
 
 # Citation
 
