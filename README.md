@@ -7,7 +7,6 @@ Scaling Strategies for Efficient Language Adaptation" ([citation](#citation)), s
     <p>
         <a href="#checkpoints">Checkpoints</a> •
         <a href="#petraining">Pretraining</a> •
-        <a href="#merging">Merging</a> •
         <a href="#evaluation-datasets">Evaluation Datasets</a>
     <p>
 </h4>
